@@ -1,0 +1,36 @@
+name: Bug report
+description: Something doesn't work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. **Remove tokens, private repository names and handoff text** from anything you paste.
+        Security problems go through [a private report](https://github.com/sethkor/moveto/security/advisories/new), not an issue.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: What the script or Claude said, with private details removed.
+      render: text
+  - type: dropdown
+    id: target
+    attributes:
+      label: Moving to
+      options: [Claude cloud session, My own computer (claude remote-control), Not that far yet]
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: moveto 0.1.0, Claude Code 2.1.358, macOS 26
+    validations:
+      required: true

@@ -1,0 +1,6 @@
+# Who may sign a moveto release tag (git tag -s with an SSH key; CONTRIBUTING.md, "Releases"). ssh-keygen's
+# allowed-signers format: <principal> namespaces="git" <public key>, one key per line. release.yml reads main's copy and
+# refuses a tag no key here signed (tools/verify-release-tag.sh). To check a signature yourself, use a copy of the key you
+# keep, not this file. Key fingerprint:
+# SHA256:OoKfTqc/5zR//CwLUoqkW7/19oiu/SalEHuNLr5lckc
+moveto-release namespaces="git" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB+aMkd6ssNtAUkGXUqXUN12KQBSp4HGxJAFmm34oJDg

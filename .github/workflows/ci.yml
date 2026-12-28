@@ -1,0 +1,117 @@
+name: CI
+
+on:
+  push:
+    branches: [main, 'ci/**'] # ci/: test a branch before it has a pull request
+  pull_request:
+  workflow_dispatch:
+  workflow_call: # the release runs these first
+
+permissions:
+  contents: read
+
+concurrency:
+  # A run release.yml calls gets its own group, so a push to main can't cancel or queue the release's checks
+  group: ci-${{ github.workflow_ref != format('{0}/.github/workflows/ci.yml@{1}', github.repository, github.ref) && github.run_id || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # What a pull request changes. Only Markdown at the top of the repository (README.md, CONTRIBUTING.md…) is "docs":
+  # Markdown under plugin/ is what the plugin runs or shows. A docs pull request skips the steps of shellcheck, validate
+  # and test, not the jobs: a skipped matrix job never reports its required checks' names. If this job fails, test's
+  # required checks never arrive, so nothing merges.
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.diff.outputs.code }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: github.event_name == 'pull_request'
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: diff
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          code=true
+          if [ "$EVENT" = pull_request ]; then
+            files=$(git diff --no-renames --name-only "$BASE...$HEAD") # a rename to .md lists its old path too
+            printf 'changed:\n%s\n' "$files"
+            if [ -n "$files" ] && ! grep -qvE '^[^/]+\.md$' <<<"$files"; then code=false; fi
+          fi
+          echo "code=$code" | tee -a "$GITHUB_OUTPUT"
+
+  shellcheck:
+    needs: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - if: needs.changes.outputs.code == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: needs.changes.outputs.code == 'true'
+        run: |
+          shellcheck --version
+          shellcheck plugin/scripts/*.sh tests/*.sh tools/*.sh
+
+  # Always: a version pull request goes through here too
+  version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the release tags
+          persist-credentials: false
+      - env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: tools/check-version.sh "$BASE"
+
+  # Claude Code's own checks, those of Anthropic's plugin directory included. Its download is pinned by version and sha256:
+  # https://downloads.claude.ai/claude-code-releases/VERSION/manifest.json has the sum (linux-x64) for a newer one
+  validate:
+    needs: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - if: needs.changes.outputs.code == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: needs.changes.outputs.code == 'true'
+        env:
+          CLAUDE_VERSION: 2.1.358
+          CLAUDE_SHA256: b4867406bbf4053e627d466a46dde08b509962e4f0cd240deefc08ed440617d5
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/claude" \
+            "https://downloads.claude.ai/claude-code-releases/$CLAUDE_VERSION/linux-x64/claude"
+          echo "$CLAUDE_SHA256  $RUNNER_TEMP/claude" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/claude"
+          "$RUNNER_TEMP/claude" plugin validate --strict .
+          "$RUNNER_TEMP/claude" plugin validate --strict --profile directory ./plugin
+
+  test:
+    needs: changes
+    name: test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - if: needs.changes.outputs.code == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: needs.changes.outputs.code == 'true'
+        name: Tests
+        run: tests/test.sh
+      - if: needs.changes.outputs.code == 'true' && runner.os == 'macOS'
+        name: Tests under macOS's own bash 3.2
+        run: TEST_BASH=/bin/bash /bin/bash tests/test.sh

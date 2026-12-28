@@ -1,0 +1,2 @@
+# A && B || die is used on purpose: die exits, so it never runs after B worked
+disable=SC2015

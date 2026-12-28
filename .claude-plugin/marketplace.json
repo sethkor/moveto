@@ -1,0 +1,17 @@
+{
+  "name": "moveto",
+  "description": "The moveto plugin for Claude Code, from its own repository",
+  "owner": {"name": "moveto contributors"},
+  "plugins": [
+    {
+      "name": "moveto",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/sethkor/moveto.git",
+        "path": "plugin",
+        "ref": "v0.1.0"
+      },
+      "description": "Move the work of your laptop's Claude Code sessions to remote sessions before you close the lid"
+    }
+  ]
+}
