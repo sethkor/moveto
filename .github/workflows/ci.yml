@@ -88,7 +88,7 @@ jobs:
           CLAUDE_VERSION: 2.1.358
           CLAUDE_SHA256: b4867406bbf4053e627d466a46dde08b509962e4f0cd240deefc08ed440617d5
         run: |
-          curl -fsSL --retry 3 -o "$RUNNER_TEMP/claude" \
+          curl -fsSL --retry 3 --retry-all-errors -o "$RUNNER_TEMP/claude" \
             "https://downloads.claude.ai/claude-code-releases/$CLAUDE_VERSION/linux-x64/claude"
           echo "$CLAUDE_SHA256  $RUNNER_TEMP/claude" | sha256sum -c -
           chmod +x "$RUNNER_TEMP/claude"
