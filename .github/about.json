@@ -2,6 +2,8 @@
   "description": "Claude Code plugin: close the laptop, keep the work going. /moveto parks each session's unfinished work on a git branch and starts a remote session to carry on, in Claude's cloud or on your own computer",
   "homepage": "",
   "topics": [
+    "agent",
+    "ai",
     "ai-agents",
     "bash",
     "claude",
@@ -11,10 +13,10 @@
     "cli",
     "developer-tools",
     "git",
-    "git-worktree",
     "handoff",
+    "plugin",
     "productivity",
-    "remote-control",
+    "remote",
     "remote-development",
     "session-management"
   ]
