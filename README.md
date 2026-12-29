@@ -50,7 +50,7 @@ The work goes to Claude's cloud unless you choose [a computer of your own](#wher
 
 Tested with Claude Opus 5.6, Sonnet 5.6 and Haiku 5.5: each was given moveto's instructions and a set of cases, and chose the
 right steps. These were reading tests, not full moves with each model. The remote session uses the same model as the session
-that starts it.
+that starts it, except with the `claude --cloud` fallback, which uses your default model.
 
 ## Install
 
@@ -111,7 +111,7 @@ computer, add the folder: `my-server:app`. If the end of the hostname changes, p
 With several cloud environments, use the name of the one you want in place of `cloud`.
 
 It's kept in your git settings, so `git config --global moveto.environment 'my-server'` does the same from a terminal or a
-setup script.
+setup script. Keep the quotes: a cloud environment's name can have spaces, as in `'My env'`.
 
 ## Bringing work back
 
