@@ -13,4 +13,6 @@ back within a week. Once it's fixed, the advisory is published with credit to yo
 These count, for example: parking something `.gitignore` covers, publishing work without asking, printing a secret it
 found, or a way for one session's message to put its own words into a remote session's brief.
 
+What moveto protects against, and what it doesn't, is in the [threat model](docs/threat-model.md).
+
 Never put real credentials in a report. If a secret was pushed, revoke it first: deleting the branch isn't enough.

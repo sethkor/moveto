@@ -8,9 +8,8 @@
     "bash",
     "claude",
     "claude-code",
-    "claude-code-plugin",
-    "claude-skills",
     "cli",
+    "cloud",
     "developer-tools",
     "git",
     "handoff",
@@ -18,6 +17,7 @@
     "productivity",
     "remote",
     "remote-development",
-    "session-management"
+    "session-management",
+    "skills"
   ]
 }

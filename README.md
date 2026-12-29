@@ -189,6 +189,9 @@ It pushes unfinished work and starts sessions nobody is watching, so know this f
 `handoff/` branches stay on the remote until you delete them, and each move leaves a finished entry at
 [claude.ai/code/routines](https://claude.ai/code/routines).
 
+moveto collects nothing about you. Where your work goes, and how to remove it: [Privacy](PRIVACY.md).
+What it protects against, and what it doesn't: [Threat model](docs/threat-model.md).
+
 ## Setting up your own remote
 
 Only for [a computer of your own](#a-computer-of-your-own); Claude's cloud needs none of this. The aim is a computer where
