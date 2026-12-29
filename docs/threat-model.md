@@ -11,8 +11,9 @@ moveto is three scripts and a skill, which is a set of instructions for Claude. 
 - **Enforced:** a script or Git refuses. It holds whatever a session thinks it should do, as long as it uses the script.
 - **Instructed:** the skill or the handoff tells Claude. It normally follows, but a mistaken or misled session might not.
 
-The session itself runs with your Claude Code permissions, on both sides. Those, and the rules on your Git host, are the
-real limits. moveto adds none of its own.
+The real limits are outside moveto. On your laptop, and on a remote computer of your own, they are the Claude Code permissions
+set there. **Claude's cloud doesn't have your own `~/.claude` settings,** and a session there can run commands: its
+environment's settings are the limit. In both, so are the rules on your Git host.
 
 ## What it trusts
 
@@ -36,8 +37,8 @@ may have made.
 | **A secret is pushed** | `park.sh` reads every commit it would push, and refuses file names and well-known key formats that look like secrets. Ignored files aren't sent, unless Git already tracks them | Enforced |
 | | `--allow`, which lets a refused file through, only for one you've said is harmless. No secrets in the handoff note | Instructed |
 | **The parked branch is changed before the takeover,** to feed the remote session other instructions | The brief names the exact commit. The session has to stop unless the branch is still at it, and reads the handoff from that commit | Instructed |
-| **Two sessions work on the same thing** | Taking over means pushing a commit to the parked branch without force, so Git refuses the second one | Enforced |
-| | The refused session stops, and so does the one on your laptop once its work is parked | Instructed |
+| **Two sessions work on the same thing** | Taking over means pushing a commit to the parked branch, and Git refuses the second one unless it's forced | Enforced |
+| | A takeover is never forced. The refused session stops, and so does the one on your laptop once its work is parked | Instructed |
 | | `park.sh` refuses work it finds already parked, unless it's given `--again`. Two runs at the same moment can both pass | Enforced |
 | **One session's message puts words into a remote session** | The brief is fixed text. Only a branch and a commit go in from another session, after checking their form and that the branch is there | Instructed |
 | **A session acts on a message you never sent** | It can only stop, park and report. It has to get your own yes in that session for public work or a possible secret. It can't check that you asked for the move | Instructed |
@@ -47,7 +48,7 @@ may have made.
 | | Nothing is reported as moved before that | Instructed |
 | **The remote session does something you wouldn't allow** | The handoff says to ask before a deploy, a merge, a release, spending or deleting, and never to push to the default branch | Instructed |
 | **It reaches your mail, chat or files** | The task asks for no connectors. It may get some anyway: on a computer of your own, ones your organization adds, and all your account's with the `claude --cloud` fallback | Instructed |
-| **A changed release of moveto** | Release tags are signed, can't be moved or deleted, and come with a checksum and build provenance. Installing the plugin doesn't check them. [Install](../README.md#install) says how to check a download | Enforced on GitHub |
+| **A changed release of moveto** | Release tags are signed, and a rule on the GitHub repository stops anyone moving or deleting them. Releases come with a checksum and build provenance. Installing the plugin doesn't check them. [Install](../README.md#install) says how to check a download | Enforced on GitHub |
 
 ## What it doesn't protect against
 

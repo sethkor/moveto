@@ -28,10 +28,11 @@ moveto is instructions and scripts that Claude Code runs on your computer. When 
   commits for a while, and anyone who fetched them still has them.
 - **The brief and the remote session** stay in your claude.ai account: see
   [claude.ai/code/routines](https://claude.ai/code/routines) and your session list.
-- **On your computer:** the handoff note, in a temporary file; copies of the parked files inside the clone's `.git` folder, until
-  Git tidies up; and the `moveto.*` settings in your Git configuration, if you set any. `git config --global --unset
+- **On your computer:** the handoff note, in a temporary file; copies of the parked files inside the clone's `.git` folder; and the `moveto.*` settings in your Git configuration, if you set any. `git config --global --unset
   moveto.environment` removes the default remote, and `--local` in place of `--global` one set for a single repository. Claude
   Code keeps its own session history.
+- **In your clones:** fetching also brings in a copy of each `handoff/` branch. After deleting them on the remote, run
+  `git fetch --prune` in each clone. Git removes the files themselves some time later.
 - **On a remote computer of your own:** the clone, and the folder the session worked in, until you remove them.
 
 ## GitHub
