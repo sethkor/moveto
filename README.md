@@ -104,6 +104,7 @@ your laptop:
 
 It applies to every repository. For just one, add "for this repository": that one wins there. With several servers on one
 computer, add the folder: `my-server:app`. If the end of the hostname changes, put a `*` there: `my-server-*`.
+With several cloud environments, use the name of the one you want in place of `cloud`.
 
 It's kept in your git settings, so `git config --global moveto.environment my-server` does the same from a terminal or a
 setup script.
