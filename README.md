@@ -48,9 +48,10 @@ sequenceDiagram
 
 The work goes to Claude's cloud unless you choose [a computer of your own](#where-the-work-goes).
 
-Tested with Claude Opus 5.6, Sonnet 5.6 and Haiku 5.5: each was given moveto's instructions and a set of cases, and chose the
-right steps. These were reading tests, not full moves with each model. The remote session uses the same model as the session
-that starts it, except with the `claude --cloud` fallback, which uses your default model.
+Tested with Claude Opus 5.6, Sonnet 5.6 and Haiku 5.5: each read moveto's instructions and said what it would do in 15 cases
+about where work goes and setting the default. All three got them right. That isn't a full move with each model. The remote
+session uses the same model as the session that starts it, except with the `claude --cloud` fallback, which uses your default
+model.
 
 ## Install
 
