@@ -48,7 +48,7 @@ may have made.
 | | Nothing is reported as moved before that | Instructed |
 | **The remote session does something you wouldn't allow** | The handoff says to ask before a deploy, a merge, a release, spending or deleting, and never to push to the default branch | Instructed |
 | **It reaches your mail, chat or files** | The task asks for no connectors. It may get some anyway: on a computer of your own, ones your organization adds, and all your account's with the `claude --cloud` fallback | Instructed |
-| **A changed release of moveto** | Release tags are signed, and a rule on the GitHub repository stops anyone moving or deleting them. Releases come with a checksum and build provenance. Installing the plugin doesn't check them. [Install](../README.md#install) says how to check a download | Enforced on GitHub |
+| **A changed release of moveto** | Release tags are signed, and a rule on the GitHub repository, with no exceptions, stops them being moved or deleted. Its administrator could still change that rule. Releases come with a checksum and build provenance. Installing the plugin doesn't check them. [Install](../README.md#install) says how to check a download | Enforced on GitHub |
 
 ## What it doesn't protect against
 

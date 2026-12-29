@@ -48,6 +48,11 @@ sequenceDiagram
 
 The work goes to Claude's cloud unless you choose [a computer of your own](#where-the-work-goes).
 
+Tested with Claude Opus 5.6, Sonnet 5.6 and Haiku 5.5: each read moveto's instructions and said what it would do in a set of
+cases about where work goes and setting the default. All three got them right. That isn't a full move with each model. The remote
+session uses the same model as the session that starts it, except with the `claude --cloud` fallback, which uses your default
+model.
+
 ## Install
 
 In Claude Code:
@@ -79,7 +84,7 @@ gh attestation verify moveto-v0.1.0.tar.gz --repo sethkor/moveto \
 | `/moveto this <name>` | move only this session to that environment, this time |
 | `/moveto this back` | [bring back](#bringing-work-back) the work this session moved |
 | `/moveto back` | bring back work moved from this repository, or by this session's `/moveto`: it asks which, if there's more than one |
-| `/moveto default <name>` | [set your default remote](#set-your-default): `cloud`, or your own server or virtual machine |
+| `/moveto default <name>` | [set your default remote](#set-your-default): `cloud`, a cloud environment's name, or your own server or virtual machine |
 
 `/moveto to <name>` works as well. If what you type is only part of a computer's name, such as `/moveto home` for
 `home-server`, or fits none or several, it asks first.
@@ -104,9 +109,13 @@ your laptop:
 
 It applies to every repository. For just one, add "for this repository": that one wins there. With several servers on one
 computer, add the folder: `my-server:app`. If the end of the hostname changes, put a `*` there: `my-server-*`.
+With several cloud environments, use the name of the one you want in place of `cloud`.
 
-It's kept in your git settings, so `git config --global moveto.environment my-server` does the same from a terminal or a
-setup script.
+It's kept in your git settings, so `git config --global moveto.environment 'my-server'` does the same from a terminal or a
+setup script. Keep the quotes: a cloud environment's name can have spaces, as in `'My env'`.
+
+Names can have letters, digits, spaces and `. _ : / -`. With anything else in a name, `/moveto default` refuses it: rename the
+environment or folder, or say where to each time you move.
 
 ## Bringing work back
 

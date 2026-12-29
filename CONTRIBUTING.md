@@ -33,6 +33,9 @@ Only the maintainer releases:
 3. Actions → Release → Run workflow on `main` with that version. It checks the tag and its signature, runs CI again, and
    publishes the files with their checksum and build provenance. A pushed tag alone releases nothing.
 
+A ruleset on the GitHub repository blocks moving and deleting tags, for everyone, and another lets only administrators make
+one. A release's files can't be changed either (GitHub's immutable releases). A bad release is fixed by a new version.
+
 A pull request that changes only the Markdown at the top of the repository skips the slow checks.
 
 By contributing you agree that your work is licensed under the [MIT license](LICENSE).

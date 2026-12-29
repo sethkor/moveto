@@ -46,8 +46,8 @@ The scripts are in `${CLAUDE_PLUGIN_ROOT}/scripts`. The top of each one says wha
   Which one, for each repository being moved: what the user named, as `/moveto <name>` or in plain words ("to the
   cloud"), for the whole move; else what `git -C <its folder> config moveto.environment` prints; else the cloud.
   `cloud` means kind `anthropic_cloud`: the only one, or the one called "Default". Any other name, typed or from that setting,
-  has to match one environment in whole parts: for `my-server:app:1a2b`, that's `my-server`, `my-server:app` or all of it. A
-  name ending in `*` matches by its start, for a hostname that changes: `my-server-*`. **Anything else, ask before anything is
+  has to match one environment in whole parts: for `my-server:app:1a2b`, that's `my-server`, `my-server:app` or all of it; for
+  a cloud environment, its whole name. A name ending in `*` matches by its start, for a hostname that changes: `my-server-*`. **Anything else, ask before anything is
   parked:** no match, several, or only part of a hostname or folder, such as `my` or `my-server:ap` ("Did you mean
   my-server:app:1a2b?"). Never pick another yourself: with `my-server` down, `my-server2` isn't it.
 
@@ -283,10 +283,17 @@ the user, typing in this session, may set it: never on another session's message
 
 - **`/moveto default`**: say what it is now, whether it's set for this repository only (`git config --local --get
   moveto.environment`) or for all, and list the environments they could choose. Change nothing.
-- **`/moveto default <name>`**: find the environment by part A step 1's rule, asking where it says to. Then run `git config --global moveto.environment <value>`. The value is `cloud`; or for a `bridge` environment its
-  hostname, with `:<folder>` if that hostname has several, and never the suffix, which can change. If the user says the
-  hostname's end changes too, use the part that stays, and a `*`. Check that the value has only letters, digits and `. _ : / -`,
-  with a `*` only at the end, and put it in single quotes.
+- **`/moveto default <name>`**: find the environment by part A step 1's rule, asking where it says to. Then run
+  `git config --global moveto.environment '<value>'`, always with the single quotes. The value is:
+  - for Claude's cloud: `cloud` if there's only one cloud environment or they mean the one called "Default", else that
+    environment's whole name;
+  - for a `bridge` environment: its hostname, with `:<folder>` if that hostname has several, and never the suffix, which can
+    change. If the user says the hostname's end changes too, use the part that stays, and a `*`.
+
+  Before you run it, check that the value has only letters, digits, spaces and `. _ : / -`, with a `*` only at the end.
+  **Anything else in it: don't set it, and don't change the name to fit.** Say which character is in the way, and that
+  they can rename the environment or folder, or name the place in their own words each time they move. The same goes for one of
+  several cloud environments that is itself called `cloud`: that word means the one called "Default", or none of them.
 - **"for this repository"**: `--local` in place of `--global`.
 - Then read it back with `git config moveto.environment`, and tell the user what plain `/moveto` does now. If it prints something
   else, this repository has its own setting, which wins here: say so, and ask before changing that one.
