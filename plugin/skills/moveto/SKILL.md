@@ -293,7 +293,7 @@ the user, typing in this session, may set it: never on another session's message
   Before you run it, check that the value has only letters, digits, spaces and `. _ : / -`, with a `*` only at the end.
   **Anything else in it: don't set it, and don't change the name to fit.** Say which character is in the way, and that
   they can rename the environment or folder, or name the place in their own words each time they move. The same goes for one of
-  several cloud environments that is itself called `cloud`, when none is called "Default": that word can't pick it out.
+  several cloud environments that is itself called `cloud`: that word means the one called "Default", or none of them.
 - **"for this repository"**: `--local` in place of `--global`.
 - Then read it back with `git config moveto.environment`, and tell the user what plain `/moveto` does now. If it prints something
   else, this repository has its own setting, which wins here: say so, and ask before changing that one.
