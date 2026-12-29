@@ -79,7 +79,7 @@ gh attestation verify moveto-v0.1.0.tar.gz --repo sethkor/moveto \
 | `/moveto this <name>` | move only this session to that environment, this time |
 | `/moveto this back` | [bring back](#bringing-work-back) the work this session moved |
 | `/moveto back` | bring back work moved from this repository, or by this session's `/moveto`: it asks which, if there's more than one |
-| `/moveto default <name>` | [set your default remote](#set-your-default): `cloud`, or your own server or virtual machine |
+| `/moveto default <name>` | [set your default remote](#set-your-default): `cloud`, a cloud environment's name, or your own server or virtual machine |
 
 `/moveto to <name>` works as well. If what you type is only part of a computer's name, such as `/moveto home` for
 `home-server`, or fits none or several, it asks first.
@@ -106,7 +106,7 @@ It applies to every repository. For just one, add "for this repository": that on
 computer, add the folder: `my-server:app`. If the end of the hostname changes, put a `*` there: `my-server-*`.
 With several cloud environments, use the name of the one you want in place of `cloud`.
 
-It's kept in your git settings, so `git config --global moveto.environment my-server` does the same from a terminal or a
+It's kept in your git settings, so `git config --global moveto.environment 'my-server'` does the same from a terminal or a
 setup script.
 
 ## Bringing work back
