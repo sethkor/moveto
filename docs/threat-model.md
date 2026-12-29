@@ -31,21 +31,23 @@ may have made.
 
 | Threat | What's done | Kind |
 |---|---|---|
-| **Unfinished work becomes public** | `park.sh` refuses a repository that is public, internal, or that it can't check, until it's given `--public-ok` | Enforced |
+| **Unfinished work becomes public** | `park.sh` refuses a repository that is public, internal, or that it can't check, until it's given `--public-ok`. Without `gh`, an internal repository looks private to it, and isn't refused | Enforced |
 | | `--public-ok` only after you say yes, in the session that holds the work | Instructed |
 | **A secret is pushed** | `park.sh` reads every commit it would push, and refuses file names and well-known key formats that look like secrets. Ignored files aren't sent, unless Git already tracks them | Enforced |
-| | No secrets in the handoff note | Instructed |
+| | `--allow`, which lets a refused file through, only for one you've said is harmless. No secrets in the handoff note | Instructed |
 | **The parked branch is changed before the takeover,** to feed the remote session other instructions | The brief names the exact commit. The session has to stop unless the branch is still at it, and reads the handoff from that commit | Instructed |
 | **Two sessions work on the same thing** | Taking over means pushing a commit to the parked branch without force, so Git refuses the second one | Enforced |
-| | `park.sh` refuses to park the same work twice | Enforced |
+| | The refused session stops, and so does the one on your laptop once its work is parked | Instructed |
+| | `park.sh` refuses work it finds already parked, unless it's given `--again`. Two runs at the same moment can both pass | Enforced |
 | **One session's message puts words into a remote session** | The brief is fixed text. Only a branch and a commit go in from another session, after checking their form and that the branch is there | Instructed |
 | **A session acts on a message you never sent** | It can only stop, park and report. It has to get your own yes in that session for public work or a possible secret. It can't check that you asked for the move | Instructed |
-| **A branch name is read as a command** | `park.sh` replaces every character but letters, digits and `. _ / -` | Enforced |
-| **Work is lost** | Parking pushes a copy and leaves your files, index and branches alone. `park.sh` reports success only once the push has landed, and `wait-taken.sh` only once the takeover is on the remote | Enforced |
+| **A branch name is read as a command** | In the names it makes, `park.sh` replaces every character but letters, digits and `. _ / -` | Enforced |
+| | Names from another session or from the remote are checked for the same characters before use | Instructed |
+| **Work is lost** | Parking pushes a copy and leaves your files, index and branches alone (with `moveto.pushCommand` it adds a branch and a worktree for a moment). `park.sh` reports success only once the push has landed, and `wait-taken.sh` only once the takeover is on the remote | Enforced |
 | | Nothing is reported as moved before that | Instructed |
 | **The remote session does something you wouldn't allow** | The handoff says to ask before a deploy, a merge, a release, spending or deleting, and never to push to the default branch | Instructed |
-| **It reaches your mail, chat or files** | The task asks for no connectors. On a computer of your own a session may be offered them anyway | Instructed |
-| **A changed release of moveto** | Release tags are signed, can't be moved or deleted, and come with a checksum and build provenance. Installing doesn't check them: [Install](../README.md#install) says how you can | Enforced on GitHub |
+| **It reaches your mail, chat or files** | The task asks for no connectors. It may get some anyway: on a computer of your own, ones your organization adds, and all your account's with the `claude --cloud` fallback | Instructed |
+| **A changed release of moveto** | Release tags are signed, can't be moved or deleted, and come with a checksum and build provenance. Installing the plugin doesn't check them. [Install](../README.md#install) says how to check a download | Enforced on GitHub |
 
 ## What it doesn't protect against
 
@@ -55,6 +57,8 @@ may have made.
 - **Someone who controls your computer, the remote computer, your claude.ai account or your Git host.**
 - **Secrets it doesn't recognise.** There is no check for passwords in ordinary text, for commit messages, or for every
   provider's keys.
+- **Work parked by hand on its way back.** A remote session without the plugin commits and pushes it itself, so none of
+  `park.sh`'s checks run on it.
 - **CI that ignores `[skip ci]`.** It may run on the parked branch, with whatever that CI can reach.
 - **Your commit hooks.** They don't run on parked work. Pre-push hooks do, unless you've set `moveto.pushCommand` to a
   command that skips them.
@@ -63,7 +67,7 @@ may have made.
 ## What you can do
 
 - **Protect your default branch** on the Git host, so nothing merges without your approval. This is the most useful one: it
-  holds whatever a session does.
+  holds whatever a session does, as long as the login there can't bypass or change the rule. An administrator's can.
 - **Give the remote only the access the work needs:** its own credentials, a separate user or virtual machine, and
   [deny rules](https://code.claude.com/docs/en/permissions) for commands it must never run.
 - **Look before you move.** Ask Claude to run `park.sh --dry-run`: it says what would be pushed, and pushes nothing.
