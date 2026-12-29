@@ -3,6 +3,7 @@
 [![CI](https://github.com/sethkor/moveto/actions/workflows/ci.yml/badge.svg)](https://github.com/sethkor/moveto/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/sethkor/moveto/actions/workflows/codeql.yml/badge.svg)](https://github.com/sethkor/moveto/actions/workflows/codeql.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/sethkor/moveto/badge)](https://scorecard.dev/viewer/?uri=github.com/sethkor/moveto)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18970/badge)](https://www.bestpractices.dev/projects/18970)
 [![Release](https://img.shields.io/github/v/release/sethkor/moveto)](https://github.com/sethkor/moveto/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
