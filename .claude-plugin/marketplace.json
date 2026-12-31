@@ -9,7 +9,7 @@
         "source": "git-subdir",
         "url": "https://github.com/sethkor/moveto.git",
         "path": "plugin",
-        "ref": "v0.1.0"
+        "ref": "v0.1.1"
       },
       "description": "Move the work of your laptop's Claude Code sessions to remote sessions before you close the lid"
     }
