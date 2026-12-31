@@ -33,6 +33,14 @@ Only the maintainer releases:
 3. Actions → Release → Run workflow on `main` with that version. It checks the tag and its signature, runs CI again, and
    publishes the files with their checksum and build provenance. A pushed tag alone releases nothing.
 
+The release key in `.github/allowed_signers` is Ed25519 (fingerprint
+`SHA256:OoKfTqc/5zR//CwLUoqkW7/19oiu/SalEHuNLr5lckc`). Once v0.1.1 is released, a pull request replaces it with the RSA-4096
+key that v0.1.1 publishes in [docs/verify-release.md](docs/verify-release.md#the-release-key-changes-after-v011), which signs
+every later release (fingerprint `SHA256:c6fr2KnLd/+lYMFAci/5bNSbsH+n5wowTo22HGUNa0w`).
+
+Make any planned change of key that way: publish the new one in a release the old one still signs, then take the old one
+out. A leaked key can't vouch for the next: take it out at once, and announce the new one somewhere else too.
+
 A ruleset on the GitHub repository blocks moving and deleting tags, for everyone, and another lets only administrators make
 one. A release's files can't be changed either (GitHub's immutable releases). A bad release is fixed by a new version.
 

@@ -148,6 +148,11 @@ jobs:
             printf 'moveto %s\n\nsha256 of %s:\n\n    %s\n\n' "$TAG" "$tarball" "$sha"
             printf "The tag is signed with the maintainer's SSH key. Check it (git verify-tag) against a copy\n"
             printf 'of the key you keep yourself, not one fetched from this repository at the same time.\n'
+            printf 'Releases up to v0.1.1 are signed with the Ed25519 key, every later one with the RSA-4096 key:\n\n'
+            printf '    Ed25519   SHA256:OoKfTqc/5zR//CwLUoqkW7/19oiu/SalEHuNLr5lckc\n'
+            printf '    RSA-4096  SHA256:c6fr2KnLd/+lYMFAci/5bNSbsH+n5wowTo22HGUNa0w\n\n'
+            printf 'How to check the tag, and get the RSA-4096 key safely:\n'
+            printf 'https://github.com/%s/blob/%s/docs/verify-release.md\n' "$GH_REPO" "$TAG"
             if [[ -n $BUNDLE ]]; then
               printf '\nBuild provenance, pinned to this workflow on main:\n\n'
               printf '    gh attestation verify %s --bundle %s.sigstore.json -R %s \\\n' "$tarball" "$tarball" "$GH_REPO"
