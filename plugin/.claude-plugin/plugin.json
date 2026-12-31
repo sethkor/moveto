@@ -1,7 +1,7 @@
 {
   "name": "moveto",
   "displayName": "moveto",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Move the work of your laptop's Claude Code sessions to remote sessions before you close the lid",
   "author": {"name": "moveto contributors"},
   "homepage": "https://github.com/sethkor/moveto",
