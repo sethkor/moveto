@@ -72,6 +72,8 @@ gh attestation verify moveto-v0.1.0.tar.gz --repo sethkor/moveto \
   --signer-workflow sethkor/moveto/.github/workflows/release.yml --source-ref refs/heads/main
 ```
 
+The key that signs the tags changes after v0.1.1: [how to check a tag, and both keys](docs/verify-release.md).
+
 ## Use
 
 | Type | To |
