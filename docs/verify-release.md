@@ -48,12 +48,14 @@ can trust the new one:
 Take the new key from v0.1.1's signed tag, not from this page on GitHub:
 
 1. Check the tag `v0.1.1` against your copy of the old key, as above. If that fails, stop: don't take the new key from it.
-2. Run `git show v0.1.1:docs/verify-release.md`, and copy the `ssh-rsa` line it prints into a new `signers` file.
-3. Keep the old key in a file of its own, for checking releases up to v0.1.1 only. It signs nothing after that, so a later
-   release signed with it isn't genuine.
+2. Rename your copy of the old key, `mv signers signers-old`, and use it only to check releases up to v0.1.1. The old key
+   signs nothing after that, so a later release signed with it isn't genuine.
+3. Run `git show v0.1.1:docs/verify-release.md`, and copy the `ssh-rsa` line it prints into a new `signers` file.
 
 It changes because NIST, which sets the US government's cryptography standards,
-[disallows Ed25519 after 2027](https://csrc.nist.gov/projects/crypto-transitions).
+[disallows new signatures with Ed25519 after 2027](https://csrc.nist.gov/projects/crypto-transitions). That page replaces the
+later dates in NIST's older drafts. Checking old signatures stays allowed. RSA has longer, but is a stopgap too, until git
+hosting and key managers support a post-quantum key.
 
 ### The two keys
 
