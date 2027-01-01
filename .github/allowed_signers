@@ -2,5 +2,6 @@
 # allowed-signers format: <principal> namespaces="git" <public key>, one key per line. release.yml reads main's copy and
 # refuses a tag no key here signed (tools/verify-release-tag.sh). To check a signature yourself, use a copy of the key you
 # keep, not this file. Key fingerprint:
-# SHA256:OoKfTqc/5zR//CwLUoqkW7/19oiu/SalEHuNLr5lckc
-moveto-release namespaces="git" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB+aMkd6ssNtAUkGXUqXUN12KQBSp4HGxJAFmm34oJDg
+# SHA256:c6fr2KnLd/+lYMFAci/5bNSbsH+n5wowTo22HGUNa0w
+# Tags up to v0.1.1 are signed with an older key, refused here: docs/verify-release.md has it, and those tags' object IDs.
+moveto-release namespaces="git" ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDBmjTI1dXGeCP5D4QbLgj0JTquQjJMJJghQ9io14+gNkft08kQLzoFhqjUfegz+AkuACmiWeTqVdewsWBIgih0vE8ajNUMqLkcWqECpS70sHkwAG0R8MCaK86JxYWbOgIbQxb8gmYY1Sek20ay+oGSGv0PfGDNVyKyQYTYlBt9tZK7Z0BMSU3u5YVyx8RQSViAwpa/yK49EKEjEA/qEKzWURULnZ6mFWQpICe9iuPRwLDhZpaPFRSddkyE3YK8XDFYxPxmfuxAf1ZO056HdzzMiZICYHIfDXa+vhITQTznCq6u+m7KFa3Lbev/xr5c98IAX96hVFTjXza8sBlxIdj7GlTsGXdvpzg1aMKtVVbq4LCxatYjDnI9RH5JjZoVAkiwp/BZkpRobfmq31VU9urqG2g4+gFii0NhpP3Bx1HBNP7JESDI3Y5gEdJoIUhB0kc2kKJsw6W+r0FnTCdGTC180BW+8r71uWevBQqtzajSVh2uxRElGcmxatm5XJ7FTH/N37Oi/y2ryOJn+t2cLYcG0Nka5AQiEgtRJufvXbybQrga6epiV1hO8TwkrIgy4yBx/JCwAasO9ltX0WQhty0y2zZzml07V1brtE/pyNozg2N+TjjFUTP5gPrwrV8DKPjAQXirebNRulUGVOtQVC+DACXhwj9BSHXem+PpW9t6sw==
