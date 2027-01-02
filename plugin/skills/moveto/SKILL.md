@@ -135,8 +135,9 @@ session's ID: keep it, as that session has started even if `list_runs` doesn't s
 the fallback. If they don't want it started, it isn't moved: do what the end of step 5 says for that.
 
 `create` gave no answer? Look in `list` for the task's name, after 30 seconds. It's there: take its ID, compare the task as part
-B, step 4 does for exit 5, and go on from there. It's not there: create it once more. No answer again, or `list` fails: tell the
-user, and start nothing.
+B, step 4 does for exit 5, and go on from there. It's not there, or `list` fails: don't create another, as two would share the
+name. One that was made after all is switched off, so it can't start. Tell the user, and do what the end of step 5 says for work
+that can't be moved.
 
 `run` failed in any other way, or gave no answer? It may still have started, and a new run can take a moment to be listed: look
 at `list_runs` after 30 seconds, and again 30 seconds later. A run is listed: go on to step 5. None either time: start it by the
