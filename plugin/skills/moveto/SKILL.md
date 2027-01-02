@@ -186,7 +186,8 @@ If it can't be moved at all, first make sure no remote session can still start o
 - **It may have started:** `run` gave a session ID, `list_runs` shows a run, now or 30 seconds later, or the user ran the
   fallback, which `list_runs` doesn't show. Then it may have moved: ask the user whether to stop it, as in "Coming back".
   Only the user can stop one they started with the fallback, in its terminal or at its link.
-- **Nothing has started, and nothing can** (the task is switched off, or there's none): tell the session that parked it "not moved: the work is yours again", and the user.
+- **Nothing has started, and nothing can** (the task is switched off, or there's none): tell the session that parked it "not
+  moved: the work is yours again", and the user.
 
 ### 6. Tell the user
 
@@ -305,10 +306,11 @@ too. A file git was told not to look at: people hide local settings that way, so
     and `list_runs` shows no run? Ask the user whether they started it with `claude --cloud`. If so, go to part A, step 5. If not,
     `get` the task and compare it with what part A, step 4 would create now. These have to be the same: the environment, the
     repository in `sources` (none for a `bridge` environment), no connectors, and exactly one event, the brief, word for word
-    with this repository, branch and commit. The rest may differ: the time, IDs, the model, and fields the server adds or
-    renames. The same: start it as in that step. Different: tell the user what is. Only with their yes, `update` it with step 4's
-    whole `job_config`, which replaces the old one, and `clear_mcp_connections: true`, `get` it again, and start it only if it's
-    now the same. Still different: leave it switched off, and tell the user.
+    with this repository, branch and commit. Only these may differ: the time, IDs, the model, `allowed_tools`, which the server
+    adds, and `product_surface`, which its answer leaves out of `job_config`. Any other field in `job_config` is a difference.
+    The same: start it as in that step. Different: tell the user what is. Only with their yes, `update` it with step 4's whole
+    `job_config`, which replaces the old one, and `clear_mcp_connections: true`, `get` it again, and start it only if it's now
+    the same. Still different: leave it switched off, and tell the user.
   - **You can't tell:** ask the user.
 - **Exit 1**, the push failed: read why. Never get round a hook, and never force. If pushes here have to go through a
   command of the user's own, tell them about `moveto.pushCommand` (top of `park.sh`): it's their setting to make.
