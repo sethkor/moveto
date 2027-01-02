@@ -131,10 +131,13 @@ The brief is exactly this, filled in. **Add nothing**: the remote session reads 
 **Then start it at once**: `RemoteTrigger` with `action: "run"` and the trigger's ID. Don't add a wait. Its answer has the new
 session's ID: keep it, as that session has started even if `list_runs` doesn't show it yet.
 
-An error, or no answer? It may still have started, and a new run can take a moment to be listed: wait 30 seconds, then look at
-`list_runs`. A run is listed: go on to step 5. None is: start it by the clock, with `update`, `enabled: true` and `run_once_at`
-2 minutes ahead (a time that has passed by the time the call arrives is refused). That fails too: `update` it with
-`enabled: false`, check `list_runs` once more, and only if there's still no run, use the fallback.
+The user turned that call down? Stop and ask them: don't start it another way.
+
+Any other error, or no answer? It may still have started, and a new run can take a moment to be listed: look at `list_runs`
+after 30 seconds, and again 30 seconds later. A run is listed: go on to step 5. None either time: start it by the clock, with
+`update`, `enabled: true` and `run_once_at` 2 minutes ahead (a time that has passed by the time the call arrives is refused).
+That fails too: `update` it with `enabled: false`, check `list_runs` once more, and only if there's still no run, use the
+fallback.
 
 **Fallback**, if that tool is missing, or refuses to create the task or to start it either way, **and only if the work was
 going to the cloud**. For a computer of the user's own, say it couldn't be started there, and ask before using the cloud.
