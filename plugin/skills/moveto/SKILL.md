@@ -148,7 +148,7 @@ refused), then go on to step 5. That fails too: use the fallback, on its terms.
 going to the cloud**. For a computer of the user's own, say it couldn't be started there, and ask before using the cloud.
 **Never while a session may have started, or still could:**
 
-- The user has already been given it for this branch: don't give it again.
+- The user has already been given it for this branch: don't give it again. Ask whether they ran it, and go to the end of step 5.
 - There's a task: `update` it with `enabled: false`. Use the fallback only if that worked, `run` gave no session ID, and
   `list_runs` shows no run, also 30 seconds later. Otherwise tell the user what you found, and start nothing.
 - There's no task, as the tool is missing or refused to create one: nothing to check.
@@ -184,6 +184,7 @@ If it can't be moved at all, first make sure no remote session can still start o
   failed? Tell them it will still start, and when.
 - **It may have started:** `run` gave a session ID, `list_runs` shows a run, now or 30 seconds later, or the user ran the
   fallback, which `list_runs` doesn't show. Then it may have moved: ask the user whether to stop it, as in "Coming back".
+  Only the user can stop one they started with the fallback, in its terminal or at its link.
 - **Neither, or there's no task:** tell the session that parked it "not moved: the work is yours again", and the user.
 
 ### 6. Tell the user
