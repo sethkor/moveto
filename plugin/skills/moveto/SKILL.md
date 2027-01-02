@@ -134,8 +134,9 @@ session's ID: keep it, as that session has started even if `list_runs` doesn't s
 **The user turned down any of these calls**, here or in step 5? Stop and ask them: don't start it another way, and don't use
 the fallback. If they don't want it started, it isn't moved: do what the end of step 5 says for that.
 
-`create` gave no answer? Look in `list` for the task's name. It's there: take its ID, `get` it, check its connectors as above, and
-start it. It isn't: create it once more. `list` fails too: tell the user, and start nothing.
+`create` gave no answer? Look in `list` for the task's name, after 30 seconds. It's there: take its ID, compare the task as part
+B, step 4 does for exit 5, and go on from there. It's not there: create it once more. No answer again, or `list` fails: tell the
+user, and start nothing.
 
 `run` failed in any other way, or gave no answer? It may still have started, and a new run can take a moment to be listed: look
 at `list_runs` after 30 seconds, and again 30 seconds later. A run is listed: go on to step 5. None either time: start it by the
@@ -144,9 +145,12 @@ refused), then go on to step 5. That fails too: use the fallback, on its terms.
 
 **Fallback**, if that tool is missing, or refuses to create the task or to start it either way, **and only if the work was
 going to the cloud**. For a computer of the user's own, say it couldn't be started there, and ask before using the cloud.
-**Never while a session may have started, or still could:** first `update` the task, if there is one, with `enabled: false`.
-Use the fallback only if that worked, `run` gave no session ID, `list_runs` shows no run, also 30 seconds later, and the user
-hasn't already been given it for this branch. Otherwise tell the user what you found, and start nothing.
+**Never while a session may have started, or still could:**
+
+- The user has already been given it for this branch: don't give it again.
+- There's a task: `update` it with `enabled: false`. Use the fallback only if that worked, `run` gave no session ID, and
+  `list_runs` shows no run, also 30 seconds later. Otherwise tell the user what you found, and start nothing.
+- There's no task, as the tool is missing or refused to create one: nothing to check.
 
 Write the brief to a file, and give the user `claude --cloud "$(cat <file>)"` to run in a terminal they open themselves, in the
 repository. Never put the brief itself in the command: their shell would run the parts in backticks. Claude Code doesn't let a
