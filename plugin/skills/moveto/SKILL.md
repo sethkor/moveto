@@ -129,11 +129,16 @@ The brief is exactly this, filled in. **Add nothing**: the remote session reads 
 > away.
 
 **Then start it at once**: `RemoteTrigger` with `action: "run"` and the trigger's ID. Don't add a wait. Its answer has the new
-session's ID. An error or no answer: look at `list_runs` before anything else, as it may have started. A run is listed: go on
-to step 5. None is: `update` the trigger with `run_once_at` 1 minute ahead and `enabled: true`, which starts it by the clock.
+session's ID: keep it, as that session has started even if `list_runs` doesn't show it yet.
 
-**Fallback**, if that tool is missing or refuses, **and only if the work was going to the cloud**. For a computer of the
-user's own, say it couldn't be started there, and ask before using the cloud. Write the brief to a file, and give the user
+An error, or no answer? It may still have started, and a new run can take a moment to be listed: wait 30 seconds, then look at
+`list_runs`. A run is listed: go on to step 5. None is: start it by the clock, with `update`, `enabled: true` and `run_once_at`
+2 minutes ahead (a time that has passed by the time the call arrives is refused). That fails too: `update` it with
+`enabled: false`, check `list_runs` once more, and only if there's still no run, use the fallback.
+
+**Fallback**, if that tool is missing, or refuses to create the task or to start it either way, **and only if the work was
+going to the cloud**. For a computer of the user's own, say it couldn't be started there, and ask before using the cloud.
+Write the brief to a file, and give the user
 `claude --cloud "$(cat <file>)"` to run in a terminal they open themselves, in the repository. Never put the brief itself
 in the command: their shell would run the parts in backticks. Claude Code doesn't let a session start one that way. Tell
 them that session gets whatever connectors their account has, and runs in the environment they last picked with
@@ -146,8 +151,9 @@ them that session gets whatever connectors their account has, and runs in the en
 what before you do anything more. Look at `RemoteTrigger` `list_runs` for the trigger's ID, and keep the run's link.
 After exit 1, not yet:
 
-- **A run is listed:** it started. `get_run_log` shows what it's stuck on. Don't start another. Give the user its link.
-- **None is:** `update` the trigger with `enabled: false`, check `list_runs` once more, then use the fallback, on its terms.
+- **A run is listed, or `run` gave you a session ID:** it started. `get_run_log` shows what it's stuck on.
+  Don't start another. Give the user its link.
+- **Neither:** `update` the trigger with `enabled: false`, check `list_runs` once more, then use the fallback, on its terms.
 
 Exit 4, it can't tell: the work may have been taken over, so start nothing else on it. Read the message, and run it once
 more. Exit 4 again: see whether `list_runs` has a run, tell the user what you found and that the takeover isn't confirmed, and
@@ -271,8 +277,9 @@ too. A file git was told not to look at: people hide local settings that way, so
     and tell the user. `--again` only if the work has come back.
   - **You did, "not taken over yet"**, such as after a timeout: report that one, as `parked <branch> <commit>`, and say it was
     parked before. Whoever starts the remote session first checks that no trigger exists for that branch (named
-    "moveto: <repository> <branch>"): if one does, go on with it and don't create another. If `list_runs` shows no run for it
-    and it's switched off, it was never started: start it as in part A, step 4.
+    "moveto: <repository> <branch>"): if one does, go on with it and don't create another. It's switched off
+    and `list_runs` shows no run? Ask the user whether they started it with `claude --cloud`. Only if not, check its connectors
+    and environment, and start it as in part A, step 4.
   - **You can't tell:** ask the user.
 - **Exit 1**, the push failed: read why. Never get round a hook, and never force. If pushes here have to go through a
   command of the user's own, tell them about `moveto.pushCommand` (top of `park.sh`): it's their setting to make.
@@ -323,7 +330,7 @@ are older than the remote ones.
   reports. The task has no session yet: first `update` it with `enabled: false`, then `list_runs` again. Still none: `get` the
   task, and use the commit in its brief, if the brief is part A step 4's, word for word, and names this branch and repository.
   No task, or anything else: use a commit only if the user gives it, from the message of the session that parked it. Otherwise
-  stop, and tell the user why. If you switched its task off, say so too: the work is still parked, but nothing will take it over
+  stop, and tell the user why. If its task is switched off, say so too: the work is still parked, but nothing will take it over
   until it's moved again.
 - More than one piece: list them and ask which. Bring back only what the user picks.
 
