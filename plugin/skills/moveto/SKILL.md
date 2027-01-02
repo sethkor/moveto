@@ -152,6 +152,9 @@ them that session gets whatever connectors their account has, and runs in the en
 `${CLAUDE_PLUGIN_ROOT}/scripts/wait-taken.sh <branch> <commit>` from the repository's folder, in the background.
 **It hasn't moved until this says "Taken over".** Exit 3 means something else changed or deleted the branch: find out
 what before you do anything more. Look at `RemoteTrigger` `list_runs` for the trigger's ID, and keep the run's link.
+Two runs, after a retry? The one that pushed the "Taken over" commit has the work: `get_run_log` of each shows which. Give the
+user that one's link, and say the other stopped, or is still running, with its link too.
+
 After exit 1, not yet:
 
 - **A run is listed, or `run` gave you a session ID:** it started. `get_run_log` shows what it's stuck on.
@@ -281,8 +284,10 @@ too. A file git was told not to look at: people hide local settings that way, so
   - **You did, "not taken over yet"**, such as after a timeout: report that one, as `parked <branch> <commit>`, and say it was
     parked before. Whoever starts the remote session first checks that no trigger exists for that branch (named
     "moveto: <repository> <branch>"): if one does, go on with it and don't create another. It's switched off
-    and `list_runs` shows no run? Ask the user whether they started it with `claude --cloud`. Only if not, check its connectors
-    and environment, and start it as in part A, step 4.
+    and `list_runs` shows no run? Ask the user whether they started it with `claude --cloud`. Only if not, `get`
+    the task and check its connectors, its environment and its brief, which has to be part A step 4's, word for word, with this
+    repository, branch and commit. All right: start it as in that step. Anything else: leave it switched off, and tell the user
+    what's different.
   - **You can't tell:** ask the user.
 - **Exit 1**, the push failed: read why. Never get round a hook, and never force. If pushes here have to go through a
   command of the user's own, tell them about `moveto.pushCommand` (top of `park.sh`): it's their setting to make.
