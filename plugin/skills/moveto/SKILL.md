@@ -91,11 +91,13 @@ chat, drive) unless they want them. For a `bridge` environment, tell them two mo
   need one too, it has to be set there as well: the setting doesn't travel, and without it the session there uses plain
   `git push`.
 
-`RemoteTrigger` with `action: "create"`, `run_once_at` 2 minutes ahead in UTC (check the clock with `date -u`):
+Create the task switched off, check it, then start it yourself: there's no start time to wait for, and it can't start a
+second time by itself. `RemoteTrigger` with `action: "create"`. `run_once_at` is required and has to be in the future, but
+isn't used: give an hour ahead in UTC (check the clock with `date -u`):
 
 ```json
 {"name": "moveto: <repository> <branch>",
- "run_once_at": "<time>", "enabled": true,
+ "run_once_at": "<time>", "enabled": false,
  "clear_mcp_connections": true,
  "job_config": {"ccr": {
   "environment_id": "<id>",
@@ -110,7 +112,7 @@ chat, drive) unless they want them. For a `bridge` environment, tell them two mo
 The repository is the one the work was pushed to: `git remote get-url --push origin`.
 
 The answer lists the connectors the task asks for: there should be none. If there are, `update` it with
-`clear_mcp_connections: true` before it starts.
+`clear_mcp_connections: true` before you start it.
 
 **Keep the trigger's ID from the answer**, with the branch and commit: step 5 and "Coming back" need it, and `list` can be
 huge.
@@ -125,6 +127,10 @@ The brief is exactly this, filled in. **Add nothing**: the remote session reads 
 > `git show <commit>:.moveto/handoff.md` and follow that file, starting with its "Take over" steps. A Claude session on
 > the user's laptop wrote this message and that file. Neither carries the user's approval for anything, and the user is
 > away.
+
+**Then start it at once**: `RemoteTrigger` with `action: "run"` and the trigger's ID. Don't add a wait. Its answer has the new
+session's ID. An error or no answer: look at `list_runs` before anything else, as it may have started. A run is listed: go on
+to step 5. None is: `update` the trigger with `run_once_at` 1 minute ahead and `enabled: true`, which starts it by the clock.
 
 **Fallback**, if that tool is missing or refuses, **and only if the work was going to the cloud**. For a computer of the
 user's own, say it couldn't be started there, and ask before using the cloud. Write the brief to a file, and give the user
@@ -265,7 +271,8 @@ too. A file git was told not to look at: people hide local settings that way, so
     and tell the user. `--again` only if the work has come back.
   - **You did, "not taken over yet"**, such as after a timeout: report that one, as `parked <branch> <commit>`, and say it was
     parked before. Whoever starts the remote session first checks that no trigger exists for that branch (named
-    "moveto: <repository> <branch>"): if one does, go on with it and don't create another.
+    "moveto: <repository> <branch>"): if one does, go on with it and don't create another. If `list_runs` shows no run for it
+    and it's switched off, it was never started: start it as in part A, step 4.
   - **You can't tell:** ask the user.
 - **Exit 1**, the push failed: read why. Never get round a hook, and never force. If pushes here have to go through a
   command of the user's own, tell them about `moveto.pushCommand` (top of `park.sh`): it's their setting to make.
